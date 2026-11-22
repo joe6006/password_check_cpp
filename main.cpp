@@ -5,13 +5,22 @@
 
 bool isUpper(const std::string &s)
 {
-    return std::all_of(s.begin(), s.end(), [](unsigned char c)
-                       { return std::isupper(c);});
+    return std::any_of(s.begin(), s.end(), [](unsigned char c)
+                       {
+                         return std::isupper(c);});
 }
 bool islower(const std::string &s)
 {
-    return std::all_of(s.begin(), s.end(), [](unsigned char c)
+    return std::any_of(s.begin(), s.end(), [](unsigned char c)
                        { return std::islower(c); });
+}
+
+bool num(const std::string &s)
+{
+    int numbers = std::stoi(s);
+    std::cout<< numbers;
+    
+      return numbers;
 }
 
 int main()
@@ -30,13 +39,14 @@ int main()
         std::string input;
         std::getline(std::cin, input);
         std::cout << isUpper(input);
-
-        if (isUpper(input))
+        
+        if (!isUpper(input) && !islower(input))
         {
             std::cout << "Please input a password according to list"<<std::endl;
             
-        }
+        }else{
+            num(input); run= true;}
 
-    }while(run);
+    }while(!run);
     return 0;
 }
