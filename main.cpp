@@ -28,6 +28,17 @@ bool islower(const std::string &s)
     return false;
 }
 
+bool hasTwoNumbers(const std::string &s)
+{
+    int numberCount = 0;
+    for (unsigned char c : s) {
+        if (std::isdigit(c) && ++numberCount == 2) {
+            return true;
+        }
+    }
+    return false;
+}
+
 int main()
 {
     bool run = true;
@@ -44,14 +55,14 @@ int main()
         std::cout << "input password:" << std::endl;
         
         std::getline(std::cin, input);
-        std::cout << isUpper(input);
+        const bool hasUppercase = isUpper(input);
+        const bool hasLowercase = islower(input);
+        const bool hasTwoDigits = hasTwoNumbers(input);
 
-        bool check = false;
-
-        
-       // isUpper(input) = true;
-        
-
+        if (!hasTwoDigits) {
+            std::cout << "You need at least 2 numbers." << std::endl;
+        }
+        run = !(hasUppercase && hasLowercase && hasTwoDigits);
     }
     return 0;
 }
